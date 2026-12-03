@@ -28,7 +28,7 @@ A single-page React application to search, track, and rate movies, TV shows, gam
 
 - **Frontend:** React (functional components, hooks)
 - **Styling:** CSS (Flexbox / Grid)
-- **APIs:** TMDB, RAWG, Open Library
+- **APIs:** TMDB, RAWG, Google Books
 - **State Management:** React state & props
 - **Data Handling:** Client-side JSON import/export
 

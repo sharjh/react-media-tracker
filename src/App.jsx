@@ -83,10 +83,28 @@ function Header({catagories,selectedCatagory, setSelectedCatagory}) {
     );
 }
 
+const STORAGE_KEY = "mediaTracker.items";
+
+function loadItems() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return Array.isArray(saved) ? saved : [];
+    } catch {
+        return [];
+    }
+}
 
 export default function MediaTracker() {
     const [selectedCatagory, setSelectedCatagory] = useState(1);
-    const [items, setItems] = useState([]);
+    const [items, setItems] = useState(loadItems);
+
+    useEffect(() => {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch (err) {
+            console.error("Could not save library:", err);
+        }
+    }, [items]);
     const [editingItem, setEditingItem] = useState(null);
     const [isAtoZ, setAtoZ] = useState(true);
 
